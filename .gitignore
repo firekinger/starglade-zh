@@ -1,0 +1,18 @@
+# Local files and exports
+.DS_Store
+._*
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
+.env
+.env.*
+*.log
+/dist/
+
+# Previous release bundles, absent from the current site-index.json
+/starglade-astra/assets/index-U97CIbDW.js
+/starglade-astra/assets/portrait-c5KAWIZH.js
+/starglade-astra/assets/select-BShSb4GV.js
+/starglade-astra/assets/select-D0hPZaFQ.css
+/starglade-astra/assets/game-DE1mvYfk.js

@@ -1,0 +1,8 @@
+# Offline verification hashes exact bytes. Keep runtime files unchanged on checkout.
+* text=auto eol=lf
+starglade-astra/** -text
+starglade-astra/scripts/*.mjs text eol=lf
+starglade-astra/README.md text eol=lf
+starglade-astra/assets/*.js linguist-generated=true
+starglade-astra/assets/*.css linguist-generated=true
+starglade-astra/site-index.json linguist-generated=true

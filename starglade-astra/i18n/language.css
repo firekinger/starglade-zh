@@ -1,0 +1,55 @@
+/* Use the existing title controls and respect their safe area on phones. */
+#launch .sky-tools .sky-language {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: auto;
+  padding: 0 15px;
+  border-radius: 32px;
+  white-space: nowrap;
+  font: 600 16px/1 "Starglade Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+:lang(zh):root {
+  --zh-body: "Starglade Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --zh-heading: "Starglade Spectral", "Songti SC", "STSong", "Noto Serif CJK SC", "Microsoft YaHei", serif;
+}
+:root:lang(zh) :is(#launch, .sky-dialog, .sky-final, .z-deck) {
+  --serif: var(--zh-heading);
+  --title: var(--zh-heading);
+  --sans: var(--zh-body);
+}
+:root:lang(zh) .sky-home .sky-gem span { letter-spacing: .1em; }
+:root:lang(zh) :is(.pick-head h2, .pick-name h3, .sky-cap h2) { letter-spacing: .03em; }
+:root:lang(zh) :is(.sky-guide p, .sky-desc p, .pick-copy p, .z-tip p) { line-height: 1.5; }
+:root:lang(zh) .z-roll .z-roster.no-matches::before { content: "未找到匹配的英雄"; }
+:root:lang(zh) .z-portable .z-table td:nth-child(3)::before { content: "等级"; }
+:root:lang(zh) .z-portable .z-table td:nth-child(4)::before { content: "击杀 / 死亡 / 助攻"; }
+:root:lang(zh) .z-portable .z-table td:nth-child(5)::before { content: "补刀"; }
+:root:lang(zh) .z-portable .z-table td:nth-child(6)::before { content: "金币"; }
+:root:lang(zh) .z-portable .z-table td:nth-child(7)::before { content: "伤害"; }
+:root:lang(zh) .z-portable .z-table td:nth-child(8)::before { content: "推塔"; }
+
+@media (max-width: 420px), (max-height: 450px) {
+  #launch .sky-tools .sky-language { padding: 0 11px; font-size: 14px; gap: 5px; }
+}
+@media (max-width: 310px) {
+  #launch .sky-tools .sky-language svg { display: none; }
+}
+
+/* Leave room for four-character names next to the skill icons. */
+@supports (width: 1cqw) {
+  :root:lang(zh) .pick-name { container-type: inline-size; }
+  :root:lang(zh) .pick-name h3 { font-size: min(23cqw, 9.2vh, 104px); }
+  @media (max-aspect-ratio: 10/11), (max-width: 580px) and (min-height: 591px) {
+    :root:lang(zh) .pick-name h3 { font-size: min(23cqw, clamp(28px, 7vw, 47px)); }
+  }
+  @media (min-aspect-ratio: 10/11) and (max-height: 590px) {
+    :root:lang(zh) .pick-name { gap: 6px; }
+    :root:lang(zh) .pick-name h3 { font-size: min(15cqw, 43px); }
+  }
+}
+@media (max-width: 360px) {
+  :root:lang(zh) #launch .roster-filter input::placeholder { font-size: 12px; }
+}
